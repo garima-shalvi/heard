@@ -1,0 +1,26 @@
+5 takes (the app)                  top-1 97.3%  top-3 99.6%  spoke right 87.8%  spoke WRONG 0.4%
+4 takes                            top-1 96.7%  top-3 99.2%  spoke right 88.2%  spoke WRONG 0.2%
+3 takes                            top-1 95.8%  top-3 98.8%  spoke right 87.2%  spoke WRONG 0.3%
+2 takes                            top-1 94%  top-3 98%  spoke right 80.8%  spoke WRONG 0.7%
+1 take                             top-1 92%  top-3 98.1%  spoke right 73%  spoke WRONG 0.7%
+without personal weighting         top-1 96.8%  top-3 99.3%  spoke right 87.6%  spoke WRONG 0.4%
+without deltas                     top-1 97.3%  top-3 99.3%  spoke right 88.3%  spoke WRONG 0.3%
+without normalising                top-1 93.2%  top-3 98.6%  spoke right 81.2%  spoke WRONG 1.4%
+background noise, 20 dB SNR        top-1 95.1%  top-3 98%  spoke right 81.2%  spoke WRONG 0.8%
+background noise, 10 dB SNR        top-1 91.4%  top-3 98%  spoke right 63.9%  spoke WRONG 2.3%
+uneven speed, 0.6x to 1.6x         top-1 97.2%  top-3 99%  spoke right 84.8%  spoke WRONG 0.2%
+uneven speed and pitch together    top-1 55.1%  top-3 81.6%  spoke right 9.4%  spoke WRONG 0.7%
+10 dB, without room matching       top-1 85.8%  top-3 97.3%  spoke right 17.4%  spoke WRONG 0.1%
+hands-free (stricter)              top-1 97.3%  top-3 99.6%  spoke right 80.7%  spoke WRONG 0%
+never-saved words                  spoken aloud by mistake 5.8%   saved words spoken right 88.4%
+never-saved words, hands-free      spoken aloud by mistake 2.1%   saved words spoken right 81.8%
+
+Per speaker: {
+  george: 99.5,
+  jackson: 96,
+  lucas: 100,
+  nicolas: 90,
+  theo: 99.5,
+  yweweler: 98.5
+} 
+Saved to eval/results.json
