@@ -51,6 +51,10 @@ test('unseen sample attempts never speak the wrong phrase', () => {
 test('a sound that was never saved is not spoken', () => {
   const m = matcher(); for (const o of info.others) assert.notEqual(m.match(load(o)).decision, 'speak');
 });
+test('two phrases that sound the same are asked about, not guessed', () => {
+  const t = k => load(`water_${k}`), m = new Matcher([{ id: 'a', takes: [t(0), t(1), t(2)] }, { id: 'b', takes: [t(0), t(1), t(2)] }]);
+  assert.equal(m.match(t(5)).decision, 'ask');
+});
 test('hands-free is never looser than tapping', () => {
   const m = matcher(), sure = o => m.match(load('no_6'), o).decision === 'speak';
   assert.ok(!sure({ handsFree: true }) || sure({}));

@@ -36,8 +36,10 @@ const changes = {
   // the same, but pitch and resonance move with the speed, like a tape (very harsh)
   tape: x => {
     const parts = 4, size = Math.floor(x.length / parts), r = [];
-    for (let i = 0; i < parts; i++) r.push(...resample(x.subarray(i * size, i === parts - 1 ? x.length : (i + 1) * size), 1000, 1000 * (0.6 + rnd())));
-    return Float32Array.from(r);
+    for (let i = 0; i < parts; i++) r.push(resample(x.subarray(i * size, i === parts - 1 ? x.length : (i + 1) * size), 1000, 1000 * (0.6 + rnd())));
+    const y = new Float32Array(r.reduce((n, a) => n + a.length, 0));
+    let o = 0; for (const a of r) { y.set(a, o); o += a.length; }
+    return y;
   },
 };
 // Overlap-add time stretch that looks for the best-matching splice point (WSOLA).

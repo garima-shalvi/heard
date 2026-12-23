@@ -63,7 +63,9 @@ export function learnWeights(phrases, shrink = 0.3) {
 const score = ds => { const s = [...ds].sort((a, b) => a - b); return s.length > 1 ? (s[0] + s[1]) / 2 : s[0]; };
 
 // Confidence limits: lower is stricter. Tuned on recordings that are not in the final test.
-export const SETTINGS = { speak: 0.07, handsFree: 0.0, ask: 0.25, noisePenalty: 0.10 };
+// lead: how far ahead (about 4%) the best phrase must be before Heard speaks for someone.
+// Chosen on EasyCall commands that are not in the reported test.
+export const SETTINGS = { lead: 0.04, speak: 0.07, handsFree: 0.0, ask: 0.25, noisePenalty: 0.10 };
 const TYPICAL = 4.2; // usual distance between two takes, used until a phrase has two of its own
 
 export class Matcher {
@@ -104,10 +106,11 @@ export class Matcher {
     const ranked = this.rank(f, skip);
     if (!ranked.length || ranked[0].distance === Infinity) return { decision: 'unknown', ranked, doubt: Infinity };
     const [a, b] = ranked, S = this.settings;
-    const doubt = Math.log(a.distance / this.spread.get(a.id)) + (b ? Math.log(a.distance / b.distance) : 0);
+    const ahead = b ? Math.log(b.distance / a.distance) : Infinity;
+    const doubt = Math.log(a.distance / this.spread.get(a.id)) - (b ? ahead : 0);
     const loud = Math.min(1, Math.max(0, (32 - (f.snr ?? 99)) / 22));
     const limit = (handsFree ? S.handsFree : S.speak) - S.noisePenalty * loud;
-    return { decision: doubt <= limit ? 'speak' : doubt <= S.ask ? 'ask' : 'unknown', ranked, doubt };
+    return { decision: doubt <= limit && ahead >= S.lead ? 'speak' : doubt <= S.ask ? 'ask' : 'unknown', ranked, doubt };
   }
 
   // Tests every saved take against the others, so a person (or carer) can see
