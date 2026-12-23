@@ -1,0 +1,42 @@
+{
+ "saved": 5,
+ "takes": 8,
+ "phrases": [
+  {
+   "id": "water",
+   "text": "I need water"
+  },
+  {
+   "id": "pain",
+   "text": "I am in pain"
+  },
+  {
+   "id": "daughter",
+   "text": "Please call my daughter"
+  },
+  {
+   "id": "yes",
+   "text": "Yes"
+  },
+  {
+   "id": "no",
+   "text": "No"
+  },
+  {
+   "id": "toilet",
+   "text": "I need the toilet"
+  },
+  {
+   "id": "thanks",
+   "text": "Thank you"
+  },
+  {
+   "id": "wait",
+   "text": "Please give me time to speak"
+  }
+ ],
+ "others": [
+  "other1",
+  "other2"
+ ]
+}

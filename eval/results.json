@@ -1,0 +1,269 @@
+{
+ "dataset": "fsdd/recordings",
+ "speakers": 6,
+ "phrases": 10,
+ "results": {
+  "5 takes (the app)": {
+   "tests": 1200,
+   "top1": 97.3,
+   "top3": 99.6,
+   "spokeRight": 87.8,
+   "spokeWrong": 0.4,
+   "asked": 10.5,
+   "unknown": 1,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 99.5,
+    "jackson": 96,
+    "lucas": 100,
+    "nicolas": 90,
+    "theo": 99.5,
+    "yweweler": 98.5
+   }
+  },
+  "4 takes": {
+   "tests": 1200,
+   "top1": 96.7,
+   "top3": 99.2,
+   "spokeRight": 88.2,
+   "spokeWrong": 0.2,
+   "asked": 10.3,
+   "unknown": 1.2,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 98.5,
+    "jackson": 94.5,
+    "lucas": 100,
+    "nicolas": 90,
+    "theo": 99,
+    "yweweler": 98
+   }
+  },
+  "3 takes": {
+   "tests": 1200,
+   "top1": 95.8,
+   "top3": 98.8,
+   "spokeRight": 87.2,
+   "spokeWrong": 0.3,
+   "asked": 11.7,
+   "unknown": 0.6,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 98.5,
+    "jackson": 92.5,
+    "lucas": 100,
+    "nicolas": 87,
+    "theo": 99,
+    "yweweler": 97.5
+   }
+  },
+  "2 takes": {
+   "tests": 1200,
+   "top1": 94,
+   "top3": 98,
+   "spokeRight": 80.8,
+   "spokeWrong": 0.7,
+   "asked": 16,
+   "unknown": 2.3,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 97.5,
+    "jackson": 89.5,
+    "lucas": 100,
+    "nicolas": 86.5,
+    "theo": 98,
+    "yweweler": 92.5
+   }
+  },
+  "1 take": {
+   "tests": 1200,
+   "top1": 92,
+   "top3": 98.1,
+   "spokeRight": 73,
+   "spokeWrong": 0.7,
+   "asked": 22.8,
+   "unknown": 3.3,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 96.5,
+    "jackson": 90,
+    "lucas": 99.5,
+    "nicolas": 78.5,
+    "theo": 97,
+    "yweweler": 90.5
+   }
+  },
+  "without personal weighting": {
+   "tests": 1200,
+   "top1": 96.8,
+   "top3": 99.3,
+   "spokeRight": 87.6,
+   "spokeWrong": 0.4,
+   "asked": 11,
+   "unknown": 0.8,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 99,
+    "jackson": 94,
+    "lucas": 100,
+    "nicolas": 89.5,
+    "theo": 99.5,
+    "yweweler": 98.5
+   }
+  },
+  "without deltas": {
+   "tests": 1200,
+   "top1": 97.3,
+   "top3": 99.3,
+   "spokeRight": 88.3,
+   "spokeWrong": 0.3,
+   "asked": 9.1,
+   "unknown": 2.2,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 99.5,
+    "jackson": 93,
+    "lucas": 100,
+    "nicolas": 93.5,
+    "theo": 99,
+    "yweweler": 99
+   }
+  },
+  "without normalising": {
+   "tests": 1200,
+   "top1": 93.2,
+   "top3": 98.6,
+   "spokeRight": 81.2,
+   "spokeWrong": 1.4,
+   "asked": 8.2,
+   "unknown": 9,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 94.5,
+    "jackson": 90,
+    "lucas": 98.5,
+    "nicolas": 93.5,
+    "theo": 93,
+    "yweweler": 89.5
+   }
+  },
+  "background noise, 20 dB SNR": {
+   "tests": 1200,
+   "top1": 95.1,
+   "top3": 98,
+   "spokeRight": 81.2,
+   "spokeWrong": 0.8,
+   "asked": 18,
+   "unknown": 0.1,
+   "notHeard": 0,
+   "perSpeaker": {
+    "george": 99,
+    "jackson": 93.5,
+    "lucas": 92,
+    "nicolas": 89.5,
+    "theo": 98.5,
+    "yweweler": 98
+   }
+  },
+  "background noise, 10 dB SNR": {
+   "tests": 1200,
+   "top1": 91.4,
+   "top3": 98,
+   "spokeRight": 63.9,
+   "spokeWrong": 2.3,
+   "asked": 33.4,
+   "unknown": 0.3,
+   "notHeard": 0,
+   "perSpeaker": {
+    "george": 99.5,
+    "jackson": 81.5,
+    "lucas": 87,
+    "nicolas": 92,
+    "theo": 95,
+    "yweweler": 93.5
+   }
+  },
+  "uneven speed, 0.6x to 1.6x": {
+   "tests": 1200,
+   "top1": 97.2,
+   "top3": 99,
+   "spokeRight": 84.8,
+   "spokeWrong": 0.2,
+   "asked": 13.6,
+   "unknown": 0.8,
+   "notHeard": 0.6,
+   "perSpeaker": {
+    "george": 99.5,
+    "jackson": 96,
+    "lucas": 100,
+    "nicolas": 91,
+    "theo": 99,
+    "yweweler": 97.5
+   }
+  },
+  "uneven speed and pitch together": {
+   "tests": 1200,
+   "top1": 55.1,
+   "top3": 81.6,
+   "spokeRight": 9.4,
+   "spokeWrong": 0.7,
+   "asked": 48.8,
+   "unknown": 40.8,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 60.5,
+    "jackson": 48,
+    "lucas": 55.5,
+    "nicolas": 50,
+    "theo": 61,
+    "yweweler": 55.5
+   }
+  },
+  "10 dB, without room matching": {
+   "tests": 1200,
+   "top1": 85.8,
+   "top3": 97.3,
+   "spokeRight": 17.4,
+   "spokeWrong": 0.1,
+   "asked": 76.6,
+   "unknown": 5.9,
+   "notHeard": 0,
+   "perSpeaker": {
+    "george": 93,
+    "jackson": 74.5,
+    "lucas": 85,
+    "nicolas": 82.5,
+    "theo": 88.5,
+    "yweweler": 91.5
+   }
+  },
+  "hands-free (stricter)": {
+   "tests": 1200,
+   "top1": 97.3,
+   "top3": 99.6,
+   "spokeRight": 80.7,
+   "spokeWrong": 0,
+   "asked": 18.1,
+   "unknown": 1,
+   "notHeard": 0.3,
+   "perSpeaker": {
+    "george": 99.5,
+    "jackson": 96,
+    "lucas": 100,
+    "nicolas": 90,
+    "theo": 99.5,
+    "yweweler": 98.5
+   }
+  },
+  "never-saved words": {
+   "unsavedTests": 1200,
+   "unsavedSpoken": 5.8,
+   "savedSpokenRight": 88.4
+  },
+  "never-saved words, hands-free": {
+   "unsavedTests": 1200,
+   "unsavedSpoken": 2.1,
+   "savedSpokenRight": 81.8
+  }
+ }
+}
