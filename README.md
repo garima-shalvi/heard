@@ -12,7 +12,7 @@ Heard is a voice app for people whose speech others find hard to understand, for
 
 ## Try it in one minute
 
-Open the app and choose **Try a sample voice**. You need no microphone. The sample voice is computer-made.
+Open **https://garima-shalvi.github.io/heard/** and choose **Try a sample voice**. You need no microphone. The sample voice is computer-made.
 
 ## Run it
 

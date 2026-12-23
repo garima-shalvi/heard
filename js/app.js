@@ -158,7 +158,7 @@ async function startSample(e) {
     sample = { phrases: list, others }; matcher = null; sampleTurn = {}; turn = { kind: 'idle' };
     if (location.hash !== '#talk') location.hash = 'talk'; else render();
     render();
-  } catch { toast('The sample voice could not load.'); if (b) { b.disabled = false; b.textContent = 'Try a sample voice'; } }
+  } catch (err) { console.error(err); toast('The sample voice could not load. Check your connection and try again.'); if (b) { b.disabled = false; b.textContent = 'Try a sample voice'; } }
 }
 function stopSample() { sample = null; matcher = null; turn = { kind: 'idle' }; render(); }
 let busy = false;
@@ -166,7 +166,7 @@ async function trySample(key, list) {
   if (busy) return; busy = true;
   const pcm = list[(sampleTurn[key] = (sampleTurn[key] ?? -1) + 1) % list.length];
   window.scrollTo({ top: 0 });
-  try { await play(pcm); await heard(pcm); } finally { busy = false; }
+  try { await play(pcm).catch(() => {}); await heard(pcm); } finally { busy = false; }
 }
 function sampleBox() {
   return h('section', { class: 'sample' },

@@ -74,10 +74,32 @@ export async function play(pcm, sr = RATE) {
   return new Promise(r => { s.onended = r; setTimeout(r, pcm.length / sr * 1000 + 400); });
 }
 
+// Reads the 16-bit wav files of the sample voice without needing the browser's
+// audio decoder. Tries again if the connection drops one of the many small files.
 export async function loadWav(url) {
-  const res = await fetch(url); if (!res.ok) throw new Error(`Could not load ${url}`);
-  const c = await context(), b = await c.decodeAudioData(await res.arrayBuffer());
-  return resample(b.getChannelData(0), b.sampleRate, RATE);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url); if (!res.ok) throw new Error(`Could not load ${url} (${res.status})`);
+      return parseWav(await res.arrayBuffer());
+    } catch (err) {
+      if (attempt === 4) throw err;
+      await new Promise(r => setTimeout(r, 300 * attempt));
+    }
+  }
+}
+export function parseWav(buffer) {
+  const v = new DataView(buffer), tag = p => String.fromCharCode(v.getUint8(p), v.getUint8(p + 1), v.getUint8(p + 2), v.getUint8(p + 3));
+  let sr = RATE, ch = 1;
+  for (let p = 12; p + 8 <= v.byteLength;) {
+    const id = tag(p), size = v.getUint32(p + 4, true);
+    if (id === 'fmt ') { ch = v.getUint16(p + 10, true); sr = v.getUint32(p + 12, true); }
+    if (id === 'data') {
+      const n = Math.floor(Math.min(size, v.byteLength - p - 8) / 2 / ch);
+      return resample(Float32Array.from({ length: n }, (_, i) => v.getInt16(p + 8 + i * 2 * ch, true) / 32768), sr, RATE);
+    }
+    p += 8 + size + (size & 1);
+  }
+  throw new Error('Not a wav file');
 }
 
 const SCRIPTS = [[/[\u0900-\u097F]/, 'hi'], [/[\u0B80-\u0BFF]/, 'ta'], [/[\u0C00-\u0C7F]/, 'te'], [/[\u0980-\u09FF]/, 'bn'], [/[\u0A80-\u0AFF]/, 'gu'],
