@@ -11,7 +11,7 @@ const dir = process.argv[2];
 if (!dir) { console.error('Usage: node eval/run.js <folder of wavs>'); process.exit(1); }
 const outAt = process.argv.indexOf('--out'), out = outAt > 0 ? process.argv[outAt + 1] : 'eval/results.json';
 const enrolAt = process.argv.indexOf('--enrol'), MAX_ENROL = enrolAt > 0 ? +process.argv[enrolAt + 1] : 5, MAX_TAKES = 25;
-const FULL = `${MAX_ENROL} takes (the app)`;
+const FULL = `${MAX_ENROL} takes`;
 
 const data = {};
 for (const f of fs.readdirSync(dir).sort()) {

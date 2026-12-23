@@ -4,7 +4,7 @@ import * as store from './store.js';
 import { RATE, listen, play, loadWav, speak, voices, context } from './audio.js';
 
 const $ = s => document.querySelector(s), main = $('#main'), dialog = $('#dialog');
-const GOAL = 5, MAX_TAKES = 12;
+const GOAL = 3, MAX_TAKES = 12;
 
 // Small DOM helper. Text is always set as text, never as HTML.
 function h(tag, props = {}, ...kids) {
@@ -140,7 +140,7 @@ function welcome() {
   return h('section', { class: 'talk' },
     h('div', { class: 'mic', style: 'display:flex;align-items:center;justify-content:center;background:var(--main);color:var(--on-main);--l:.35', 'aria-hidden': 'true' }, h('span', { class: 'bars', style: 'height:120px' }, BARS.map(k => h('i', { style: `--k:${k * 2.2};width:18px;border-radius:9px` })))),
     h('div', { class: 'said' }, h('h1', {}, 'Say it your way. Heard will say it clearly.'),
-      h('p', {}, 'For people whose speech others find hard to understand. Record a phrase five times, however it comes out. Heard learns your sounds, in any language.'),
+      h('p', {}, 'For people whose speech others find hard to understand. Record a phrase three times, however it comes out. Heard learns your sounds, in any language.'),
       h('div', { class: 'row' }, h('button', { onclick: () => edit() }, 'Add my first phrase'), h('button', { class: 'quiet', onclick: startSample }, 'Try a sample voice')),
       h('p', { class: 'note' }, 'Your recordings stay on this device.')));
 }
@@ -224,8 +224,9 @@ function edit(existing, text = '') {
     p.takes.push(store.toPcm16(pcm)); if (p.takes.length > MAX_TAKES) p.takes.shift();
     await update(); paint();
   });
-  const body = h('div'), clipBox = h('div', { class: 'row' });
+  const tip = h('p', { class: 'note', role: 'status' }), body = h('div'), clipBox = h('div', { class: 'row' });
   function paint() {
+    tip.textContent = p.takes.length < GOAL ? '' : p.takes.length < 5 ? 'Ready to use. Add more recordings for better accuracy.' : 'Ready to use.';
     mic.label(idle()); const odd = oddOne(p.takes);
     body.replaceChildren(h('ul', { class: 'takes' }, p.takes.map((t, i) => h('li', {}, h('span', {}, `Recording ${i + 1}`, i === odd && h('span', { class: 'warn' }, ' sounds different from the rest')),
       h('span', { class: 'row' }, h('button', { class: 'quiet', onclick: () => play(store.fromPcm16(t)), 'aria-label': `Play recording ${i + 1}` }, 'Play'),
@@ -248,7 +249,7 @@ function edit(existing, text = '') {
   let deleted = false;
   dialog.replaceChildren(h('div', { class: 'in' }, h('h2', {}, existing ? 'Change phrase' : 'New phrase'),
     h('label', { for: 'phrase-text' }, 'What should Heard say?', name),
-    h('p', { class: 'note' }, 'Say it the way it naturally comes out. It doesn’t need to sound like the words.'), mic, body,
+    h('p', { class: 'note' }, 'Say it the way it naturally comes out. It doesn’t need to sound like the words.'), mic, tip, body,
     h('h2', {}, 'Who says it clearly?'), h('p', { class: 'note' }, 'Heard uses this device’s voice. Or a relative can record it once, which works in any language.'), clipBox,
     h('div', { class: 'row', style: 'justify-content:space-between' }, h('button', { onclick: async () => { if (!name.value.trim() && !stored) return dialog.close(); if (need()) { await update(); dialog.close(); } } }, 'Done'), existing && del)));
   dialog.onclose = async () => { live?.cancel(); if (!deleted && stored && name.value.trim()) await update(); render(); };

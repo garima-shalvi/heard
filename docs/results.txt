@@ -1,4 +1,4 @@
-5 takes (the app)                  top-1 97.3%  top-3 99.6%  spoke right 87.8%  spoke WRONG 0.4%
+5 takes                            top-1 97.3%  top-3 99.6%  spoke right 87.8%  spoke WRONG 0.4%
 4 takes                            top-1 96.7%  top-3 99.2%  spoke right 88.2%  spoke WRONG 0.2%
 3 takes                            top-1 95.8%  top-3 98.8%  spoke right 87.2%  spoke WRONG 0.3%
 2 takes                            top-1 94%  top-3 98%  spoke right 80.8%  spoke WRONG 0.7%

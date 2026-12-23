@@ -2,7 +2,7 @@
 
 **Say it your way. Heard will say it clearly.**
 
-Heard is a voice app for people whose speech others find hard to understand, for example after a stroke or with cerebral palsy. You record a phrase about five times, however it comes out. When you attempt it again, Heard recognises *your* sounds and says the phrase clearly.
+Heard is a voice app for people whose speech others find hard to understand, for example after a stroke or with cerebral palsy. You record a phrase three times, however it comes out. When you attempt it again, Heard recognises *your* sounds and says the phrase clearly.
 
 - **Any language.** It compares sounds with sounds. It has no vocabulary and no language model.
 - **Private and offline.** Everything runs in the browser. Recordings never leave the device.
@@ -61,7 +61,9 @@ Tested on the [Free Spoken Digit Dataset](https://github.com/Jakobovski/free-spo
 
 In the remaining cases it asked, said it didn't know, or heard no speech.
 
-**Words it was never taught** (each pair of words hidden in turn): spoken aloud by mistake 5.8% of the time, or 2.1% hands-free.
+**Words it was never taught** (each pair of words hidden in turn): spoken aloud by mistake 9.4% of the time with three recordings per word and 5.8% with five. Hands-free, that is 3.0% and 2.1%.
+
+**Why the app asks for three:** it keeps setup short for people who tire easily when speaking. More recordings make it more accurate, and corrections add them during use.
 
 **Room matching** adds the noise of the current room to the saved recordings before comparing. At 10 dB it raises best-guess accuracy from 85.8% to 91.4%.
 
